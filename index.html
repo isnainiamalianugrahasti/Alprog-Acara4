@@ -1,0 +1,294 @@
+<html>
+<head>
+  <title>Jumlah Penduduk Kabupaten Bengkayang Berdasarkan Jenis Kelamin 2016-2019</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom right, #fefcfd, #f2f8f4);
+      margin: 0;
+      padding: 0;
+      color: #4a3c3c;
+      min-height: 100vh;
+    }
+
+    /* Hapus watermark atau gambar latar belakang dari imgbb */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      background: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      position: relative;
+      border-bottom: 3px double #c4ada2;
+      border-radius: 0 0 20px 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(175, 150, 135, 0.25);
+    }
+
+    .header img.bg {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(2px);
+      padding: 20px;
+    }
+
+    .logo-left, .logo-right {
+      position: absolute;
+      top: 15px;
+      opacity: 0.65;
+      transition: opacity 0.3s ease;
+    }
+
+    .logo-left:hover, .logo-right:hover { opacity: 0.9; }
+    .logo-left { left: 15px; }
+    .logo-right { right: 50px; }
+    .logo-left img, .logo-right img { width: 65px; height: auto; }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #5c4a47;
+      margin: 20px 0 10px 0;
+      text-shadow: 2px 2px 6px rgba(255,255,255,0.9);
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .header p {
+      font-size: 18px;
+      color: #6b5d5a;
+      margin: 0;
+    }
+
+    .ribbon {
+      width: 180px;
+      height: 10px;
+      background: linear-gradient(to right, #f7d6e2, #d7ead9);
+      margin: 20px auto;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .ribbon::before, .ribbon::after {
+      content: "🌸";
+      position: absolute;
+      font-size: 22px;
+      top: -10px;
+    }
+
+    .ribbon::before { left: -25px; }
+    .ribbon::after { right: -25px; }
+
+    .content {
+      background: linear-gradient(to bottom right, #fffafa, #f3faf5);
+      border: 2px solid #d7c2b6;
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 30px;
+      box-shadow: 0 2px 8px rgba(180,150,130,0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    th, td { border: 1px solid #c8a79c; padding: 10px; text-align: center; }
+    th { background: linear-gradient(to right, #f5d6dc, #dcefe1); color:#4e3b3b; font-family:'Playfair Display', serif; }
+    td { background-color: #fffefc; }
+    tr:nth-child(even) td { background-color: #faf6f7; }
+
+    .chart-container { margin-top:30px; text-align:center; }
+    canvas { 
+      max-width:100%; 
+      border-radius:15px; 
+      background:#ffffffd8; 
+      box-shadow:0 2px 10px rgba(160,140,120,0.2); 
+      padding:10px; 
+    }
+
+    .description {
+      margin-top: 25px;
+      text-align: justify;
+      line-height: 1.6;
+      background: #faf9f7;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 1px solid #e0ccc0;
+      box-shadow: 0 1px 5px rgba(150,130,110,0.15);
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 14px;
+      color: #857a72;
+      border-top: 1px dashed #c8a79c;
+      font-style: italic;
+      background: linear-gradient(to right, #fbe9f0, #e5f3ea);
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(180,150,130,0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img class="bg" src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2025/06/02/2296790068.jpg" alt="Background image Bengkayang">
+      <div class="overlay">
+        <div class="logo-left"><img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Lambang_Kabupaten_Bengkayang.png" alt="Bengkayang logo"></div>
+        <div class="logo-right"><img src="https://upload.wikimedia.org/wikipedia/id/thumb/9/9f/Emblem_of_Universitas_Gadjah_Mada.svg/1149px-Emblem_of_Universitas_Gadjah_Mada.svg.png" alt="UGM logo"></div>
+        <h1>Jumlah Penduduk Kabupaten Bengkayang<br>Berdasarkan Jenis Kelamin</h1>
+        <p>Tahun 2016-2019</p>
+        <div class="ribbon"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>Data Penduduk Berdasarkan Jenis Kelamin (2019)</h2>
+      <table>
+        <tr>
+          <th>Kecamatan</th>
+          <th>Laki-laki</th>
+          <th>Perempuan</th>
+          <th>Total</th>
+        </tr>
+        <tr><td>Bengkayang</td><td>17.634</td><td>17.089</td><td>34.723</td></tr>
+        <tr><td>Jagoi Babang</td><td>5.948</td><td>4.888</td><td>10.836</td></tr>
+        <tr><td>Seluas</td><td>12.323</td><td>10.970</td><td>23.293</td></tr>
+        <tr><td>Sanggau Ledo</td><td>6.541</td><td>6.212</td><td>12.753</td></tr>
+        <tr><td>Teriak</td><td>7.640</td><td>7.078</td><td>14.718</td></tr>
+        <tr><td>Monterado</td><td>14.225</td><td>13.211</td><td>27.436</td></tr>
+        <tr><td>Ledo</td><td>5.330</td><td>4.924</td><td>10.254</td></tr>
+        <tr><td>Sungai Raya</td><td>9.521</td><td>9.497</td><td>19.018</td></tr>
+        <tr><td>Sungai Raya Kepulauan</td><td>11.603</td><td>11.235</td><td>22.838</td></tr>
+        <tr><td>Lembah Bawang</td><td>3.530</td><td>3.082</td><td>6.612</td></tr>
+        <tr><td>Sungai Betung</td><td>5.414</td><td>4.820</td><td>10.234</td></tr>
+        <tr><td>Tujuh Belas</td><td>6.505</td><td>5.981</td><td>12.486</td></tr>
+        <tr><td>Lumar</td><td>3.412</td><td>3.167</td><td>6.579</td></tr>
+        <tr><td>Suti Semarang</td><td>2.677</td><td>2.445</td><td>5.122</td></tr>
+        <tr><td>Capkala</td><td>4.601</td><td>4.193</td><td>8.794</td></tr>
+        <tr><td>Siding</td><td>3.259</td><td>3.056</td><td>6.315</td></tr>
+      </table>
+
+      <div class="chart-container">
+        <h2>Grafik Jumlah Penduduk Berdasarkan Jenis Kelamin 2016-2019</h2>
+        <canvas id="populationChart" width="400" height="200"></canvas>
+      </div>
+
+      <div class="description">
+        <p><b>Kabupaten Bengkayang</b> terletak di Provinsi Kalimantan Barat, Indonesia, dan berbatasan langsung dengan negara Malaysia di bagian utara. Wilayah ini memiliki kondisi geografis yang beragam, mulai dari pegunungan hingga dataran rendah, serta dikenal dengan keanekaragaman budaya dan sumber daya alamnya. Bengkayang menjadi salah satu daerah penting dalam pengembangan kawasan perbatasan karena perannya sebagai jalur strategis perdagangan lintas negara.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      🌸 Data bersumber dari 
+      <a href="https://bengkayangkab.bps.go.id/" target="_blank">BPS Kabupaten Bengkayang</a> 🌿
+    </div>
+
+    <div style="
+      text-align: center;
+      font-size: 15px;
+      color: #4a3c3c;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      font-style: italic;
+    ">
+      Nama: Isnaini Amalia Nugrahasti<br>
+      NIM: 24/542888/GE/10587
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('populationChart').getContext('2d');
+
+    // Gradasi baru sesuai permintaan
+    const gradientMale = ctx.createLinearGradient(0, 0, 0, 300);
+    gradientMale.addColorStop(0, '#3fa34d'); // hijau atas
+    gradientMale.addColorStop(1, '#ffffff'); // putih bawah
+
+    const gradientFemale = ctx.createLinearGradient(0, 0, 0, 300);
+    gradientFemale.addColorStop(0, '#f78fb3'); // pink atas
+    gradientFemale.addColorStop(1, '#ffffff'); // putih bawah
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['2016', '2017', '2018', '2019'],
+        datasets: [
+          {
+            label: 'Laki-laki',
+            data: [126000, 128500, 130700, 132296],
+            backgroundColor: gradientMale,
+            borderColor: '#77815c',
+            borderWidth: 1.5,
+            borderRadius: 8,
+          },
+          {
+            label: 'Perempuan',
+            data: [118000, 120200, 121800, 122965],
+            backgroundColor: gradientFemale,
+            borderColor: '#c2185b',
+            borderWidth: 1.5,
+            borderRadius: 8,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { 
+            beginAtZero: true,
+            title: { display: true, text: 'Jumlah Penduduk', font: { family: 'Georgia', size: 14 } }
+          },
+          x: { 
+            title: { display: true, text: 'Tahun', font: { family: 'Georgia', size: 14 } }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { font: { family: 'Georgia' }, color: '#4a3c3c' },
+            position: 'top'
+          }
+        },
+        animation: {
+          duration: 1800,
+          easing: 'easeOutBounce'
+        }
+      }
+    });
+  </script>
+</body>
+</html>
